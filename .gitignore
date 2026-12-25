@@ -1,0 +1,15 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+
+# Environment & Temporary Artifacts
+.env
+.env.*
+!.env.example
+cookies-*.txt
+*.tmp
+*.log
