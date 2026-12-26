@@ -84,137 +84,27 @@ Every folder inside `skills/<name>/` containing a `SKILL.md` automatically regis
 
 ## Installation & Importing Skills (Windows & Linux/macOS)
 
-Clone directly from this repository and import all 10 skills into your global or project skills folder.
+Install all 10 skills globally into `~/.agents/skills/`:
 
-### Option 1: Global Install to `~/.agents/skills/` *(Recommended — Cross-Agent)*
-
-Installs all skills globally for your user account so every project on your machine can invoke them.
-
-#### Linux / macOS (Bash / Zsh)
-
-**Quick One-Time Import (`clone` -> `mv` -> cleanup):**
-```bash
-git clone https://github.com/ItzMeDannyyy/Spec-Driven-Development-Workflow.git /tmp/sdd-skills && \
-mkdir -p "$HOME/.agents/skills" && \
-mv /tmp/sdd-skills/skills/* "$HOME/.agents/skills/" && \
-rm -rf /tmp/sdd-skills
-```
-
-**Update-Friendly Import (`clone` once, `cp` to install/sync):**
-```bash
-git clone https://github.com/ItzMeDannyyy/Spec-Driven-Development-Workflow.git "$HOME/Spec-Driven-Development-Workflow"
-mkdir -p "$HOME/.agents/skills"
-cp -r "$HOME/Spec-Driven-Development-Workflow/skills/"* "$HOME/.agents/skills/"
-```
-
-#### Windows (PowerShell)
-
-**Quick One-Time Import (`clone` -> `Move-Item` -> cleanup):**
-```powershell
-git clone https://github.com/ItzMeDannyyy/Spec-Driven-Development-Workflow.git "$env:TEMP\sdd-skills"
-New-Item -ItemType Directory -Force -Path "$HOME\.agents\skills" | Out-Null
-Get-ChildItem "$env:TEMP\sdd-skills\skills" -Directory | ForEach-Object {
-    $dest = Join-Path "$HOME\.agents\skills" $_.Name
-    if (Test-Path $dest) { Remove-Item -Recurse -Force $dest }
-    Move-Item $_.FullName $dest
-}
-Remove-Item -Recurse -Force "$env:TEMP\sdd-skills"
-```
-
-**Update-Friendly Import (`clone` once, `Copy-Item` to install/sync):**
-```powershell
-git clone https://github.com/ItzMeDannyyy/Spec-Driven-Development-Workflow.git "$HOME\Spec-Driven-Development-Workflow"
-New-Item -ItemType Directory -Force -Path "$HOME\.agents\skills" | Out-Null
-Copy-Item -Recurse -Force "$HOME\Spec-Driven-Development-Workflow\skills\*" "$HOME\.agents\skills\"
-```
-
-#### Windows (Command Prompt / CMD)
-
-```cmd
-git clone https://github.com/ItzMeDannyyy/Spec-Driven-Development-Workflow.git "%TEMP%\sdd-skills"
-if not exist "%USERPROFILE%\.agents\skills" mkdir "%USERPROFILE%\.agents\skills"
-xcopy /E /I /Y "%TEMP%\sdd-skills\skills\*" "%USERPROFILE%\.agents\skills\"
-rmdir /S /Q "%TEMP%\sdd-skills"
-```
-
----
-
-### Option 2: Global Install to Antigravity Native Config (`~/.gemini/config/skills/`)
-
-If you prefer Antigravity's native global discovery directory instead of `~/.agents/skills/`:
-
-**Linux / macOS:**
-```bash
-git clone https://github.com/ItzMeDannyyy/Spec-Driven-Development-Workflow.git /tmp/sdd-skills && \
-mkdir -p "$HOME/.gemini/config/skills" && \
-cp -r /tmp/sdd-skills/skills/* "$HOME/.gemini/config/skills/" && \
-rm -rf /tmp/sdd-skills
-```
-
-**Windows (PowerShell):**
-```powershell
-git clone https://github.com/ItzMeDannyyy/Spec-Driven-Development-Workflow.git "$env:TEMP\sdd-skills"
-New-Item -ItemType Directory -Force -Path "$HOME\.gemini\config\skills" | Out-Null
-Copy-Item -Recurse -Force "$env:TEMP\sdd-skills\skills\*" "$HOME\.gemini\config\skills\"
-Remove-Item -Recurse -Force "$env:TEMP\sdd-skills"
-```
-
----
-
-### Option 3: Project-Specific Import (`<your-project>/.agents/skills/`)
-
-Use this when you want to bundle the SDD skills inside a specific repository so teammates inherit them automatically (workspace skills take priority over global skills).
-
-**Linux / macOS** *(run from your target project root)*:
+**Linux / macOS (Bash / Zsh):**
 ```bash
 git clone --depth 1 https://github.com/ItzMeDannyyy/Spec-Driven-Development-Workflow.git /tmp/sdd-skills && \
-mkdir -p .agents/skills && \
-cp -r /tmp/sdd-skills/skills/* .agents/skills/ && \
+mkdir -p "$HOME/.agents/skills" && \
+cp -r /tmp/sdd-skills/skills/* "$HOME/.agents/skills/" && \
 rm -rf /tmp/sdd-skills
 ```
 
-**Windows (PowerShell)** *(run from your target project root)*:
+**Windows (PowerShell):**
 ```powershell
 git clone --depth 1 https://github.com/ItzMeDannyyy/Spec-Driven-Development-Workflow.git "$env:TEMP\sdd-skills"
-New-Item -ItemType Directory -Force -Path ".agents\skills" | Out-Null
-Copy-Item -Recurse -Force "$env:TEMP\sdd-skills\skills\*" ".agents\skills\"
+New-Item -ItemType Directory -Force -Path "$HOME\.agents\skills" | Out-Null
+Copy-Item -Recurse -Force "$env:TEMP\sdd-skills\skills\*" "$HOME\.agents\skills\"
 Remove-Item -Recurse -Force "$env:TEMP\sdd-skills"
 ```
 
----
-
-## Verifying the Import
-
-After copying or moving the skills, verify the folder contents and **open a new chat session** so the agent loads the newly installed skills:
-
-**Linux / macOS:**
-```bash
-ls -1 "$HOME/.agents/skills"
-```
-
-**Windows (PowerShell):**
-```powershell
-Get-ChildItem "$HOME\.agents\skills" -Directory | Select-Object Name
-```
-
-Type `/` in a new chat session to confirm the slash commands (`/requirements-analyst`, `/product-spec-architect`, `/spec-edge-case-verifier`, `/api-curl-verifier`) are available.
-
----
-
-## Updating Installed Skills Later
-
-If you used the **Update-Friendly** clone method (`$HOME/Spec-Driven-Development-Workflow`):
-
-**Linux / macOS:**
-```bash
-git -C "$HOME/Spec-Driven-Development-Workflow" pull && cp -r "$HOME/Spec-Driven-Development-Workflow/skills/"* "$HOME/.agents/skills/"
-```
-
-**Windows (PowerShell):**
-```powershell
-git -C "$HOME\Spec-Driven-Development-Workflow" pull
-Copy-Item -Recurse -Force "$HOME\Spec-Driven-Development-Workflow\skills\*" "$HOME\.agents\skills\"
-```
+* **Other target paths:** Swap the destination path to `~/.gemini/config/skills/` (Antigravity native global) or `.agents/skills/` inside a specific project repo.
+* **Verify:** Open a **new chat session** and type `/` (or `/sdd-mvp summary`) to confirm all 10 commands are loaded.
+* **Update later:** Re-run the install command above to pull and overwrite with the latest skills.
 
 ---
 
